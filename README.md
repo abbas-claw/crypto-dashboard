@@ -85,30 +85,38 @@ crypto-dashboard/
 
 ## Deployment
 
-### Vercel (Recommended)
-
-1. Push to GitHub
-2. Import in Vercel
-3. Add environment variables (optional)
-4. Deploy!
+### GitHub + Vercel (Recommended)
 
 ```bash
-# Vercel CLI
-npm i -g vercel
-vercel
+# 1. Push to GitHub
+gh repo create crypto-dashboard --public --description "Real-time crypto portfolio dashboard"
+git remote add origin https://github.com/YOUR_USERNAME/crypto-dashboard.git
+git push -u origin main
+
+# 2. Deploy on Vercel
+# - Go to https://vercel.com/new
+# - Import your GitHub repository
+# - Click "Deploy" (no env vars needed)
 ```
 
-### Docker
+### Vercel CLI (If authenticated)
 
-```dockerfile
-FROM node:18-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-RUN npm run build
-CMD ["npm", "start"]
+```bash
+vercel --prod
 ```
+
+### Build Locally
+
+```bash
+npm run build
+npm start
+```
+
+## Environment Variables (Optional)
+
+Copy `.env.example` to `.env.local` and add:
+- `COINGECKO_API_KEY` - For higher rate limits
+- `HYPERLIQUID_API_KEY` - For perp trading features
 
 ## API Endpoints
 
